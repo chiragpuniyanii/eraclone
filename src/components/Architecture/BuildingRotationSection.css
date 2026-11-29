@@ -1,8 +1,8 @@
 .cinematic-rotation-container {
   position: relative;
   width: 100%;
-  height: 155vh;
-  background-color: var(--c-blue-dark);
+  height: 280vh;
+  background-color: var(--c-blue);
 }
 
 .rotation-sticky-wrapper {
@@ -14,6 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  background: radial-gradient(circle at 50% 48%, rgba(16, 48, 92, 0.55) 0%, var(--c-blue) 70%);
 }
 
 .rotation-canvas-area {
@@ -24,66 +25,60 @@
 
 .rotation-overlay-ui {
   position: relative;
-  z-index: 10;
+  z-index: 5;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1440px;
   height: 100%;
-  padding: 100px 50px 50px;
+  padding: 112px 50px 44px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   pointer-events: none;
 }
 
-.rotation-top-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
-  color: var(--color-rose-gold);
+.rotation-corner-top {
+  max-width: 400px;
+}
+
+.rotation-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--c-brick);
+  margin-bottom: 12px;
   text-transform: uppercase;
 }
 
-.badge-bullet {
-  font-size: 0.75rem;
-}
-
-.rotation-info-card {
-  max-width: 440px;
-  background: rgba(5, 25, 54, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-copper-subtle);
-  padding: 34px;
-  pointer-events: auto;
-}
-
 .rotation-heading {
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
-  letter-spacing: 0.12em;
-  color: var(--color-ivory);
-  line-height: 1.15;
-  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--c-beige);
 }
 
-.rotation-description {
-  font-size: 0.92rem;
-  color: var(--color-ivory-dim);
-  line-height: 1.7;
-  margin-bottom: 24px;
-}
-
-.rotation-dial {
+.rotation-corner-bottom {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-copper-subtle);
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.rotation-dial-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  background: rgba(5, 25, 54, 0.78);
+  border: 1px solid rgba(207, 143, 125, 0.35);
 }
 
 .dial-icon {
-  color: var(--color-rose-gold);
-  animation: spinSlow 12s linear infinite;
+  color: var(--c-brick);
+  animation: spinSlow 10s linear infinite;
 }
 
 @keyframes spinSlow {
@@ -91,48 +86,33 @@
   to { transform: rotate(360deg); }
 }
 
-.dial-metric {
-  display: flex;
-  flex-direction: column;
-}
-
 .dial-value {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  color: var(--color-rose-gold);
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-family: var(--font-display-alt);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--c-brick);
+  min-width: 44px;
 }
 
 .dial-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  color: var(--color-ivory-dim);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--c-beige-dim);
 }
 
-.rotation-bottom-specs {
-  display: flex;
-  gap: 30px;
-  flex-wrap: wrap;
+.rotation-progress-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(248, 240, 232, 0.16);
 }
 
-.spec-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
-  color: var(--color-rose-gold);
-  background: rgba(3, 14, 31, 0.8);
-  padding: 8px 16px;
-  border: 1px solid var(--border-copper-subtle);
+.rotation-progress-fill {
+  height: 100%;
+  background: var(--c-brick-gradient);
 }
 
 @media (max-width: 900px) {
-  .rotation-overlay-ui {
-    padding: 80px 20px 30px;
-  }
-  .rotation-info-card {
-    max-width: 100%;
-  }
+  .cinematic-rotation-container { height: 220vh; }
+  .rotation-overlay-ui { padding: 88px 20px 28px; }
+  .rotation-progress-bar { width: 110px; }
 }

@@ -44,15 +44,15 @@ export const Architecture: React.FC = () => {
   // Building gently glides upward as you scroll
   const buildingTranslateY = 70 - archProgress * 220;
 
-  // True dome-like concentric circle rising UPWARD from the bottom of the screen (∩ shape matching era.estate):
-  // Phase 1 (0 -> 0.24): Monumental tower only
-  // Phase 2 (0.24 -> 0.95): Outer #f8f0e8 cream circle rises smoothly from top=100vh -> top=-28vh,
-  // keeping zero navy gap beneath it, while concentric inner portal circle opens the entrance archway inside!
-  const circleReveal = Math.max(0, Math.min(1, (archProgress - 0.24) / 0.71));
-  const outerDiameterVmax = 125 + circleReveal * 45;
-  const outerTopVh = 102 - circleReveal * 124; // rises smoothly from 102vh to -22vh
-  const innerOffsetVh = 16 - circleReveal * 6;
-  const innerDiameterVmax = 88 + circleReveal * 56;
+  // True circular iris reveal expanding cleanly from bottom-center into full #f8f0e8 transition:
+  // Phase 1 (0 -> 0.22): Full monumental tower in view
+  // Phase 2 (0.22 -> 0.94): Concentric cream circle rises & expands cleanly from 0 -> 210vmax,
+  // revealing the arched portal inside before expanding the cream surface across all viewport corners.
+  const circleReveal = Math.max(0, Math.min(1, (archProgress - 0.22) / 0.72));
+  const outerDiameterVmax = 115 + circleReveal * 115;
+  const outerTopVh = 104 - circleReveal * 165;
+  const innerOffsetVh = 14 - circleReveal * 4;
+  const innerDiameterVmax = 82 + circleReveal * 105;
 
   return (
     <section className="arch-section" id="architecture" ref={sectionRef}>
