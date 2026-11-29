@@ -78,31 +78,33 @@
   display: block;
 }
 
-/* Cream Archway Shell Rising & Expanding Over the Copper Tower */
-.arch-portal-shell {
+/* Concentric True-Circle Cream Shell + Portal Cutout (1:1 era.estate Arch Iris Reveal) */
+.arch-circle-outer {
   position: absolute;
-  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
   background-color: var(--c-beige);
-  border-radius: 9999px 9999px 0 0;
-  padding: 7.5vw 7.5vw 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: width, height, top;
+}
+
+.arch-circle-inner {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  border-radius: 50%;
   overflow: hidden;
   pointer-events: none;
+  background-color: var(--c-beige);
+  will-change: width, height, top;
 }
 
-.arch-portal-cutout {
+.arch-circle-portal-img {
   width: 100%;
-  height: 100%;
-  border-radius: 9999px 9999px 0 0;
-  overflow: hidden;
-  background-color: #162232;
-}
-
-.arch-portal-inner-img {
-  width: 100%;
-  height: 100%;
+  height: 112vh;
   object-fit: cover;
   object-position: center 45%;
   display: block;

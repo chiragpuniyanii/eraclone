@@ -25,14 +25,14 @@ export const Architecture: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll-driven upward building movement + expanding cream Art Deco Archway reveal (1:1 era.estate)
+  // Scroll-driven upward building glide + true concentric expanding circle revealing the Entrance Portal
   useEffect(() => {
     const el = portalTriggerRef.current;
     if (!el) return;
 
     const trigger = ScrollTrigger.create({
       trigger: el,
-      start: 'top 65%',
+      start: 'top 55%',
       end: 'bottom bottom',
       scrub: true,
       onUpdate: (self) => setArchProgress(self.progress),
@@ -41,11 +41,18 @@ export const Architecture: React.FC = () => {
     return () => trigger.kill();
   }, []);
 
-  // Smooth curve values for monumental upward-scrolling building + expanding cream arch portal
-  const buildingTranslateY = 60 - archProgress * 180;
-  const archReveal = Math.max(0, Math.min(1, (archProgress - 0.34) / 0.62));
-  const archWidthVw = 38 + archReveal * 92;
-  const archHeightVh = 22 + archReveal * 102;
+  // Building gently glides upward as you scroll
+  const buildingTranslateY = 70 - archProgress * 220;
+
+  // True dome-like concentric circle rising UPWARD from the bottom of the screen (∩ shape matching era.estate):
+  // Phase 1 (0 -> 0.24): Monumental tower only
+  // Phase 2 (0.24 -> 0.95): Outer #f8f0e8 cream circle rises smoothly from top=100vh -> top=-28vh,
+  // keeping zero navy gap beneath it, while concentric inner portal circle opens the entrance archway inside!
+  const circleReveal = Math.max(0, Math.min(1, (archProgress - 0.24) / 0.71));
+  const outerDiameterVmax = 125 + circleReveal * 45;
+  const outerTopVh = 102 - circleReveal * 124; // rises smoothly from 102vh to -22vh
+  const innerOffsetVh = 16 - circleReveal * 6;
+  const innerDiameterVmax = 88 + circleReveal * 56;
 
   return (
     <section className="arch-section" id="architecture" ref={sectionRef}>
@@ -62,13 +69,13 @@ export const Architecture: React.FC = () => {
         </div>
       </div>
 
-      {/* Scroll-Driven Upward Tower + Expanding #f8f0e8 Cream Archway Portal (Exact Match to Screenshot) */}
+      {/* Scroll-Driven Upward Tower + True Concentric Cream Circle Portal Reveal */}
       <div className="arch-portal-track" ref={portalTriggerRef}>
         <div className="arch-portal-sticky">
           {/* Monumental Symmetrical Copper-Fin Tower gliding upward on scroll */}
           <div
             className="arch-portal-tower"
-            style={{ transform: `translate3d(0, ${buildingTranslateY}px, 0) scale(${1 + archProgress * 0.1})` }}
+            style={{ transform: `translate3d(0, ${buildingTranslateY}px, 0) scale(${1 + archProgress * 0.08})` }}
           >
             <img
               src="/assets/renders/era_architecture_tower.jpg"
@@ -77,28 +84,40 @@ export const Architecture: React.FC = () => {
             />
           </div>
 
-          {/* Rising & Expanding Cream (#f8f0e8) Semi-Circle Arch revealing Entrance Portal */}
-          <div
-            className="arch-portal-shell"
-            style={{
-              width: `${archWidthVw}vw`,
-              height: `${archHeightVh}vh`,
-              opacity: archReveal > 0.01 ? 1 : 0,
-            }}
-          >
-            <div className="arch-portal-cutout">
+          {/* Rising Cream (#f8f0e8) Dome Circle Frame */}
+          {circleReveal > 0.005 && (
+            <div
+              className="arch-circle-outer"
+              style={{
+                width: `${outerDiameterVmax}vmax`,
+                height: `${outerDiameterVmax}vmax`,
+                top: `${outerTopVh}vh`,
+              }}
+            />
+          )}
+
+          {/* Concentric Inner Circular Portal revealing the 3-story Entrance Archway */}
+          {circleReveal > 0.03 && (
+            <div
+              className="arch-circle-inner"
+              style={{
+                width: `${innerDiameterVmax}vmax`,
+                height: `${innerDiameterVmax}vmax`,
+                top: `${outerTopVh + innerOffsetVh}vh`,
+              }}
+            >
               <img
                 src="/assets/renders/era_arch_portal.jpg"
                 alt="ERA Three-Story Entrance Archway"
-                className="arch-portal-inner-img"
-                style={{ transform: `scale(${1.14 - archReveal * 0.14})` }}
+                className="arch-circle-portal-img"
+                style={{ transform: `scale(${1.1 - circleReveal * 0.1})` }}
               />
             </div>
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Part B: Light Cream (#f8f0e8) Editorial Transition — Seamless continuation from Arch */}
+      {/* Part B: Light Cream (#f8f0e8) Editorial Transition — Seamless continuation from Circle Reveal */}
       <div className="arch-part-b ui-light">
         <svg className="arch__editorial-svg" viewBox="0 0 842 1151" fill="none" aria-hidden="true">
           <line x1="421" y1="0" x2="421" y2="1151" stroke="rgba(207,143,125,0.28)" strokeWidth="1" />
