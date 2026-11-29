@@ -1,0 +1,378 @@
+/* ===== ARCHITECTURE SECTION (1:1 era.estate Sections 3 & 4) ===== */
+
+.arch-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--c-blue);
+}
+
+/* ---- Part A: Midnight Navy Headline + Copy ---- */
+.arch-part-a {
+  background-color: var(--c-blue);
+  padding: 110px 0 40px;
+}
+
+.arch__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+.arch__mega-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 11.8vw, 11.4rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--c-beige);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+.arch__text-col {
+  max-width: 410px;
+}
+
+.arch__description {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--c-beige);
+}
+
+/* ---- Scroll-Driven Upward Tower + Expanding Cream Archway Portal ---- */
+.arch-portal-track {
+  position: relative;
+  width: 100%;
+  height: 240vh;
+  background-color: var(--c-blue);
+}
+
+.arch-portal-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: var(--c-blue);
+}
+
+.arch-portal-tower {
+  position: relative;
+  z-index: 1;
+  width: min(1060px, 84vw);
+  height: 112vh;
+  will-change: transform;
+  mask-image: radial-gradient(ellipse 74% 92% at 50% 56%, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 99%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 92% at 50% 56%, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 99%);
+}
+
+.arch-portal-tower-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  mix-blend-mode: lighten;
+  display: block;
+}
+
+/* Cream Archway Shell Rising & Expanding Over the Copper Tower */
+.arch-portal-shell {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  background-color: var(--c-beige);
+  border-radius: 9999px 9999px 0 0;
+  padding: 7.5vw 7.5vw 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.arch-portal-cutout {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px 9999px 0 0;
+  overflow: hidden;
+  background-color: #162232;
+}
+
+.arch-portal-inner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+/* ---- Part B: Warm Cream (#f8f0e8) Editorial Transition ---- */
+.arch-part-b {
+  position: relative;
+  background-color: var(--c-beige);
+  color: var(--c-blue);
+  padding: 96px 50px 88px;
+  overflow: hidden;
+}
+
+.arch__editorial-svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 842px;
+  max-width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.arch__editorial-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.arch__editorial-lead {
+  max-width: 1080px;
+  margin: 0 auto 78px;
+  text-align: center;
+  font-family: var(--font-display-alt);
+  font-weight: 300;
+  font-size: clamp(1.3rem, 2.75vw, 2.55rem);
+  line-height: 1.32;
+  color: var(--c-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+.arch__editorial-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.arch__quote-col {
+  max-width: 440px;
+}
+
+.arch__quote-body {
+  font-family: var(--font-display-alt);
+  font-weight: 400;
+  font-size: clamp(1.05rem, 1.5vw, 1.32rem);
+  line-height: 1.45;
+  color: var(--c-blue);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.arch__quote-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 64px;
+}
+
+.arch__author-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--c-blue);
+}
+
+.arch__author-role {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--c-brick);
+}
+
+.arch__interview-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arch__interview-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--c-blue);
+}
+
+.arch__interview-thumb {
+  position: relative;
+  width: 280px;
+  height: 184px;
+  overflow: hidden;
+  border-radius: 2px;
+  display: block;
+}
+
+.arch__interview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.08);
+  transition: transform 0.6s var(--ease-luxury);
+}
+
+.arch__interview-thumb:hover .arch__interview-img {
+  transform: scale(1.06);
+}
+
+.arch__interview-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(5, 25, 54, 0.25);
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.arch__interview-thumb:hover .arch__interview-play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.arch__circle-cta {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 35px rgba(207, 143, 125, 0.35);
+  transition: transform 0.4s var(--ease-luxury);
+}
+
+.arch__circle-cta:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.arch__upward-col {
+  width: 100%;
+}
+
+.arch__upward-img {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Modal ---- */
+.arch-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.arch-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 14, 31, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.arch-modal-box {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  width: 100%;
+  background: var(--c-blue);
+  border: 1px solid rgba(207, 143, 125, 0.35);
+  padding: 44px;
+  color: var(--c-beige);
+}
+
+.arch-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: var(--c-beige-dim);
+}
+
+.arch-modal-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--c-brick);
+  margin-bottom: 12px;
+}
+
+.arch-modal-title {
+  font-size: 2.1rem;
+  color: var(--c-beige);
+  margin-bottom: 18px;
+}
+
+.arch-modal-copy {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--c-beige-dim);
+  margin-bottom: 28px;
+}
+
+.arch-modal-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(207, 143, 125, 0.2);
+}
+
+.arch-modal-specs strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--c-brick);
+  margin-bottom: 4px;
+}
+
+.arch-modal-specs span {
+  font-size: 0.75rem;
+  color: var(--c-beige-dim);
+}
+
+@media (max-width: 960px) {
+  .arch__container { padding: 0 20px; }
+  .arch-portal-tower { width: 92vw; }
+  .arch-part-b { padding: 70px 20px; }
+  .arch__editorial-grid { grid-template-columns: 1fr; }
+  .arch__circle-cta {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 24px auto;
+  }
+  .arch-modal-specs { grid-template-columns: 1fr; }
+}

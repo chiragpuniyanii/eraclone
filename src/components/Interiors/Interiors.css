@@ -1,0 +1,200 @@
+/* ===== INTERIORS — Light Warm Cream (#f8f0e8) Theme (1:1 era.estate Section 7) ===== */
+
+.interiors-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--c-beige);
+  color: var(--c-blue);
+  padding: 110px 0 0;
+  overflow: hidden;
+}
+
+.interiors__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+/* ---- Giant Title + Floating Sculpture ---- */
+.interiors__hero-header {
+  position: relative;
+  padding-top: 20px;
+  margin-bottom: 130px;
+}
+
+.interiors__mega-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 13.8vw, 13.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: var(--c-blue);
+  text-transform: uppercase;
+}
+
+.interiors__deco-sculpture {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(230px, 34vw, 480px);
+  z-index: 2;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 74%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 74%);
+}
+
+.interiors__deco-img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.05);
+}
+
+/* ---- Two-column Editorial Lead ---- */
+.interiors__lead-grid {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 120px;
+}
+
+.interiors__eyebrow {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--c-brick);
+  text-transform: uppercase;
+  padding-top: 8px;
+}
+
+.interiors__lead-statement {
+  font-family: var(--font-display-alt);
+  font-weight: 300;
+  font-size: clamp(1.3rem, 2.55vw, 2.35rem);
+  line-height: 1.32;
+  color: var(--c-blue);
+  text-transform: uppercase;
+}
+
+/* ---- Enfilade + HAAST Copy ---- */
+.interiors__enfilade-row {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.interiors__enfilade-copy {
+  max-width: 660px;
+}
+
+.interiors__enfilade-heading {
+  font-family: var(--font-display-alt);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2.1vw, 1.9rem);
+  line-height: 1.32;
+  color: var(--c-blue);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+.interiors__haast-body {
+  max-width: 280px;
+  margin-left: auto;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--c-blue);
+}
+
+/* ---- Horizontal 4-Card Gallery ---- */
+.interiors__gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 110px;
+}
+
+.interiors__gallery-card {
+  aspect-ratio: 1 / 1.02;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.interiors__gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-luxury);
+}
+
+.interiors__gallery-card:hover .interiors__gallery-img {
+  transform: scale(1.04);
+}
+
+/* ---- Rounded Arch 5.9m Ceiling Showcase ---- */
+.interiors__ceiling-showcase {
+  position: relative;
+  width: 100%;
+  padding-top: 20px;
+  background-color: var(--c-beige);
+}
+
+.interiors__ceiling-arch {
+  width: 100%;
+  height: clamp(540px, 85vh, 920px);
+  border-radius: 9999px 9999px 0 0;
+  overflow: hidden;
+}
+
+.interiors__ceiling-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.interiors__ceiling-metric {
+  position: absolute;
+  bottom: 0;
+  left: 50px;
+  z-index: 3;
+  background: var(--c-beige);
+  padding: 28px 42px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.interiors__metric-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--c-brick);
+  text-transform: uppercase;
+}
+
+.interiors__metric-number {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 8vw, 7.2rem);
+  line-height: 0.9;
+  color: var(--c-blue);
+}
+
+@media (max-width: 960px) {
+  .interiors__container { padding: 0 20px; }
+  .interiors__hero-header { margin-bottom: 70px; }
+  .interiors__deco-sculpture {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 20px auto 0;
+  }
+  .interiors__lead-grid,
+  .interiors__enfilade-row { grid-template-columns: 1fr; gap: 20px; margin-bottom: 50px; }
+  .interiors__haast-body { margin-left: 0; max-width: 100%; }
+  .interiors__gallery-strip { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .interiors__ceiling-metric { left: 20px; padding: 18px 24px; }
+}

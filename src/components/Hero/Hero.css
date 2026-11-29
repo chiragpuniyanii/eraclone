@@ -1,0 +1,302 @@
+/* ===== HERO SECTION — Exact 1:1 visual match to era.estate ===== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  background-color: var(--c-blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px 50px 44px;
+}
+
+/* ---- Symmetrical Botanical Art Deco SVG Motif ---- */
+.hero__botanical-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-expo) 0.15s;
+}
+
+.hero--revealed .hero__botanical-svg {
+  opacity: 1;
+}
+
+/* ---- Giant Split Typography: PLACE / OF + ART ---- */
+.hero__headline {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.02em;
+  pointer-events: none;
+}
+
+.hero__row {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  line-height: 0.96;
+}
+
+.hero__row--top {
+  justify-content: flex-start;
+}
+
+.hero__row--bottom {
+  justify-content: space-between;
+}
+
+.hero__word {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4.8rem, 17.6vw, 16.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+}
+
+.hero--revealed .hero__word {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__word--place {
+  color: var(--c-beige);
+  transition-delay: 0.15s;
+}
+
+.hero__word--of {
+  color: var(--c-beige);
+  transition-delay: 0.28s;
+}
+
+.hero__word--art {
+  background: var(--c-text-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition-delay: 0.4s;
+}
+
+/* ---- Subtitle beside PLACE (aligned near center-right axis) ---- */
+.hero__subtitle {
+  position: absolute;
+  top: 22.5%;
+  left: 51.2%;
+  z-index: 4;
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.25vw, 1.18rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-beige);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease-expo) 0.55s, transform 0.8s var(--ease-expo) 0.55s;
+}
+
+.hero--revealed .hero__subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Bottom-left Scroll Button ---- */
+.hero__scroll-btn {
+  position: absolute;
+  bottom: 42px;
+  left: 50px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-expo) 0.75s, transform 0.7s var(--ease-expo) 0.75s, filter 0.3s;
+}
+
+.hero--revealed .hero__scroll-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__scroll-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(2px);
+}
+
+/* ---- Bottom-center Cookie Pill ---- */
+.hero__cookie-pill {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 8px 7px 18px;
+  border-radius: 100px;
+  background: rgba(5, 25, 54, 0.92);
+  border: 1px solid rgba(207, 143, 125, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero__cookie-text {
+  font-size: 11px;
+  color: var(--c-beige);
+  letter-spacing: 0.02em;
+}
+
+.hero__cookie-accent {
+  color: var(--c-brick);
+}
+
+.hero__cookie-accept {
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- Bottom-right 3D-MAP Pill Button ---- */
+.hero__map-btn {
+  position: absolute;
+  bottom: 34px;
+  right: 50px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  height: 78px;
+  width: 340px;
+  padding: 0 22px;
+  border-radius: 100px;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  cursor: pointer;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-expo) 0.85s, transform 0.8s var(--ease-expo) 0.85s, box-shadow 0.35s;
+}
+
+.hero--revealed .hero__map-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__map-btn:hover {
+  box-shadow: 0 12px 35px rgba(207, 143, 125, 0.35);
+}
+
+.hero__map-3d-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--c-beige);
+  color: var(--c-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero__map-3d-text {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero__map-3d-orbit {
+  margin-top: -1px;
+}
+
+.hero__map-label {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-blue);
+}
+
+.hero__map-towers {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  width: 118px;
+  height: 114px;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 68% 82% at 50% 62%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 96%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 62%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 96%);
+}
+
+.hero__map-towers-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: contrast(1.18) brightness(1.06);
+  mix-blend-mode: lighten;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .hero {
+    padding: 88px 20px 30px;
+  }
+  .hero__word {
+    font-size: clamp(3.4rem, 19vw, 8rem);
+  }
+  .hero__subtitle {
+    top: auto;
+    bottom: 132px;
+    left: 20px;
+    right: 20px;
+  }
+  .hero__scroll-btn {
+    left: 20px;
+    bottom: 24px;
+  }
+  .hero__cookie-pill {
+    display: none;
+  }
+  .hero__map-btn {
+    right: 20px;
+    bottom: 24px;
+    width: auto;
+    height: 54px;
+    padding: 0 18px 0 8px;
+  }
+  .hero__map-towers {
+    display: none;
+  }
+}

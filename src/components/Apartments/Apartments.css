@@ -1,0 +1,370 @@
+/* ===== APARTMENTS SELECTOR SECTION (1:1 era.estate Section 8) ===== */
+
+.apartments-section {
+  position: relative;
+  background-color: var(--c-blue);
+  border-bottom: 1px solid var(--border-copper-subtle);
+}
+
+/* ---- Upper Stage with Giant Title & Split Navy Selector Card ---- */
+.apartments-hero-stage {
+  position: relative;
+  min-height: 760px;
+  padding: 130px 50px 90px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.apartments-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.32) saturate(0.75);
+}
+
+.apartments-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(5, 25, 54, 0.4) 0%, rgba(5, 25, 54, 0.92) 72%, var(--c-blue) 100%);
+}
+
+.apartments-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.apartments-mega-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 13.5vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.025em;
+  color: var(--c-beige);
+  text-transform: uppercase;
+  margin-bottom: -24px;
+}
+
+.apartments-selector-card {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 840px;
+  min-height: 410px;
+  background-color: var(--c-blue);
+  border: 1px solid rgba(207, 143, 125, 0.2);
+}
+
+.selector-tile {
+  position: relative;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  overflow: hidden;
+  transition: background-color 0.4s var(--ease-luxury);
+}
+
+.selector-tile--left {
+  border-right: 1px solid rgba(248, 240, 232, 0.12);
+}
+
+.selector-tile:hover {
+  background-color: rgba(13, 38, 79, 0.65);
+}
+
+.selector-botanical-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.selector-tile-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--c-beige);
+  text-transform: uppercase;
+}
+
+.selector-circle-arrow {
+  position: relative;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(207, 143, 125, 0.55);
+  color: var(--c-beige);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.selector-tile:hover .selector-circle-arrow {
+  background-color: var(--c-brick);
+  color: var(--c-blue);
+  transform: translateX(4px);
+}
+
+.selector-buildings-wrap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 72%;
+  height: 76%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.selector-buildings-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  mix-blend-mode: lighten;
+}
+
+/* ---- Inventory Filter & Cards Grid ---- */
+.apartments-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 50px 50px 100px;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5, 25, 54, 0.72);
+  border: 1px solid var(--border-copper-subtle);
+  padding: 20px 28px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--color-rose-gold);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  border: 1px solid rgba(207, 143, 125, 0.32);
+  border-radius: 100px;
+  color: var(--color-ivory-dim);
+  background: rgba(3, 14, 31, 0.5);
+  transition: all 0.3s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  border-color: var(--color-rose-gold);
+}
+
+.apartments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.apartment-card {
+  background: rgba(5, 25, 54, 0.6);
+  border: 1px solid var(--border-copper-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease-luxury), border-color 0.4s ease;
+}
+
+.apartment-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-rose-gold);
+}
+
+.apt-img-wrap {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+
+.apt-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.apartment-card:hover .apt-img {
+  transform: scale(1.05);
+}
+
+.apt-status-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  padding: 4px 10px;
+  background: rgba(5, 25, 54, 0.88);
+  border: 1px solid var(--color-copper);
+}
+
+.apt-status-tag.available {
+  color: #8ed081;
+  border-color: #8ed081;
+}
+
+.apt-status-tag.reserved {
+  color: #e2b060;
+  border-color: #e2b060;
+}
+
+.apt-id-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-family: var(--font-display-alt);
+  font-size: 0.8rem;
+  color: var(--color-rose-gold);
+  background: rgba(3, 14, 31, 0.9);
+  padding: 4px 10px;
+  border: 1px solid var(--border-copper-subtle);
+}
+
+.apt-details {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.apt-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.apt-building {
+  font-size: 1.05rem;
+  color: var(--color-ivory);
+}
+
+.apt-area {
+  font-family: var(--font-display-alt);
+  font-size: 1rem;
+  color: var(--color-rose-gold);
+}
+
+.apt-section-name {
+  font-size: 0.75rem;
+  color: var(--color-ivory-dim);
+  margin-bottom: 18px;
+}
+
+.apt-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.apt-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--color-ivory-dim);
+}
+
+.apt-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-copper-subtle);
+}
+
+.apt-price-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-lbl {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--color-copper);
+}
+
+.price-val {
+  font-family: var(--font-display-alt);
+  font-size: 1.05rem;
+  color: var(--color-ivory);
+}
+
+.apt-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--color-copper);
+  color: var(--color-ivory);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  background: rgba(192, 120, 99, 0.15);
+  transition: all 0.3s ease;
+}
+
+.apt-action-btn:hover {
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+}
+
+@media (max-width: 1100px) {
+  .apartments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .apartments-hero-stage { padding: 90px 20px 50px; min-height: 600px; }
+  .apartments-mega-title { margin-bottom: 10px; }
+  .apartments-selector-card { grid-template-columns: 1fr; min-height: 360px; }
+  .selector-tile--left { border-right: none; border-bottom: 1px solid rgba(248, 240, 232, 0.12); }
+  .apartments-container { padding: 36px 20px 70px; }
+  .apartments-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,111 @@
+.cinematic-flight-container {
+  position: relative;
+  width: 100%;
+  height: 220vh;
+  background-color: var(--c-blue-dark);
+}
+
+.flight-sticky-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flight-canvas-area {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.flight-hud-overlay {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1400px;
+  height: 100%;
+  padding: 100px 50px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.flight-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flight-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--color-rose-gold);
+  background: rgba(5, 25, 54, 0.85);
+  padding: 8px 18px;
+  border: 1px solid var(--border-copper-subtle);
+}
+
+.flight-altimeter {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  color: var(--color-rose-gold);
+  background: rgba(3, 14, 31, 0.85);
+  padding: 8px 18px;
+  border: 1px solid var(--border-copper-subtle);
+}
+
+.flight-info-card {
+  max-width: 460px;
+  background: rgba(5, 25, 54, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-copper-subtle);
+  padding: 36px;
+  pointer-events: auto;
+}
+
+.flight-title {
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  letter-spacing: 0.12em;
+  color: var(--color-ivory);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.flight-desc {
+  font-size: 0.95rem;
+  color: var(--color-ivory-dim);
+  line-height: 1.7;
+}
+
+.flight-footer-metrics {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.metric-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--color-rose-gold);
+  background: rgba(3, 14, 31, 0.85);
+  padding: 8px 16px;
+  border: 1px solid var(--border-copper-subtle);
+}
+
+@media (max-width: 900px) {
+  .flight-hud-overlay {
+    padding: 80px 20px 30px;
+  }
+}

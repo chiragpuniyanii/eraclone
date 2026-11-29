@@ -1,0 +1,131 @@
+/* ===== FOOTER (1:1 era.estate Footer Layout) ===== */
+
+.footer-section {
+  position: relative;
+  background-color: var(--c-blue);
+  color: var(--c-beige);
+  padding: 56px 50px 36px;
+  border-top: 1px solid rgba(207, 143, 125, 0.14);
+}
+
+.footer-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.footer-top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.footer-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(248, 240, 232, 0.55);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.footer-address {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--c-beige);
+  max-width: 480px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.footer-legal-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-legal-text {
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(248, 240, 232, 0.52);
+  max-width: 560px;
+}
+
+.footer-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-hours {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(248, 240, 232, 0.55);
+  text-transform: uppercase;
+}
+
+.footer-credits {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--c-beige);
+  text-transform: uppercase;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 100px;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.3s var(--ease-luxury), filter 0.3s;
+}
+
+.footer-progress-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.footer-top-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--ease-luxury);
+}
+
+.footer-top-circle:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .footer-section { padding: 40px 20px 28px; }
+  .footer-top-row { grid-template-columns: 1fr; gap: 28px; }
+  .footer-legal-col { justify-content: flex-start; }
+  .footer-bottom-row { flex-direction: column; align-items: flex-start; }
+}

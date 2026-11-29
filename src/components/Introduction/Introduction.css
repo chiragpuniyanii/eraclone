@@ -1,0 +1,166 @@
+/* ===== INTRODUCTION / THE NEW ART DECO ERA (1:1 era.estate Section 2) ===== */
+
+.intro-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--c-blue);
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+
+.intro__stage {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 920px;
+  padding: 40px 50px 0;
+}
+
+/* Centered-right portrait tower render blended seamlessly into deep navy */
+.intro__visual {
+  position: relative;
+  width: min(680px, 68vw);
+  aspect-ratio: 2 / 3;
+  margin: 100px auto 0;
+  margin-left: 25%;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 1s var(--ease-expo) 0.15s, transform 1s var(--ease-expo) 0.15s;
+  mask-image: radial-gradient(ellipse 72% 86% at 50% 52%, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 98%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 86% at 50% 52%, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 98%);
+}
+
+.intro--visible .intro__visual {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro__building-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro__building-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--c-blue) 0%, transparent 18%, transparent 82%, var(--c-blue) 100%),
+    linear-gradient(to right, var(--c-blue) 0%, transparent 20%, transparent 80%, var(--c-blue) 100%);
+  pointer-events: none;
+}
+
+/* Dynamic Canvas Light Rings overlapping tower crown & headline */
+.intro__light-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 760px;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Massive Display Headline overlapping building */
+.intro__heading {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  z-index: 5;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--c-beige);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.intro__heading-line {
+  display: block;
+  font-size: clamp(3.6rem, 11.4vw, 10.8rem);
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s var(--ease-expo), transform 0.85s var(--ease-expo);
+}
+
+.intro--visible .intro__heading-line:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+.intro--visible .intro__heading-line:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+.intro--visible .intro__heading-line:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.32s;
+}
+
+/* ---- Lower Manifesto Block ---- */
+.intro__manifesto {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 50px;
+}
+
+.intro__manifesto-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.intro__lead {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  text-align: center;
+  font-family: var(--font-display-alt);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 3.1vw, 2.8rem);
+  line-height: 1.32;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  background: var(--c-text-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-expo) 0.2s, transform 0.9s var(--ease-expo) 0.2s;
+}
+
+.intro--visible .intro__lead {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .intro__stage {
+    padding: 24px 20px 0;
+    min-height: 640px;
+  }
+  .intro__heading {
+    left: 20px;
+  }
+  .intro__visual {
+    width: 88vw;
+    margin: 90px auto 0;
+  }
+  .intro__manifesto {
+    padding: 80px 20px;
+    min-height: 420px;
+  }
+}

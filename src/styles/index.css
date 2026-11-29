@@ -1,0 +1,177 @@
+:root {
+  /* Core palette — exact tokens from era.estate */
+  --c-blue: #051936;
+  --c-blue-dark: #030e1f;
+  --c-blue-light: #0d264f;
+  --c-beige: #f8f0e8;
+  --c-beige-dim: rgba(248, 240, 232, 0.72);
+  --c-brick: #cf8f7d;
+  --c-dark-brick: #c07863;
+  --c-brick-gradient: linear-gradient(90deg, #dda086, #c1816f);
+  --c-text-gradient: linear-gradient(180deg, #eab6a0 1.14%, #cf8f7d 83.92%);
+
+  /* Legacy aliases for existing components */
+  --color-navy: var(--c-blue);
+  --color-navy-dark: var(--c-blue-dark);
+  --color-navy-light: var(--c-blue-light);
+  --color-navy-trans: rgba(5, 25, 54, 0.88);
+  --color-ivory: var(--c-beige);
+  --color-ivory-dim: var(--c-beige-dim);
+  --color-copper: var(--c-dark-brick);
+  --color-rose-gold: var(--c-brick);
+  --color-gold-glow: #eab6a0;
+  --color-muted-stone: #686058;
+  --color-white: #ffffff;
+  --border-copper-subtle: rgba(207, 143, 125, 0.25);
+  --border-copper-glow: rgba(207, 143, 125, 0.45);
+
+  /* Typography — Decart & Gilroy geometric Art Deco equivalents */
+  --font-display: 'Poiret One', 'Josefin Sans', sans-serif;
+  --font-display-alt: 'Josefin Sans', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat', 'Helvetica Neue', sans-serif;
+
+  /* Easing */
+  --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--c-blue);
+  color: var(--c-beige);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+/* IMPORTANT: clip instead of hidden preserves GSAP ScrollTrigger pinning and sticky positioning */
+body {
+  background-color: var(--c-blue);
+  color: var(--c-beige);
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  line-height: 1.45;
+  font-weight: 400;
+  overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-blue-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(207, 143, 125, 0.45);
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--c-brick);
+  color: var(--c-blue);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+h1, h2, h3, h4, .art-deco-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.editorial-italic {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.accent-text {
+  background: var(--c-text-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: var(--c-brick);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: var(--c-beige-dim);
+  line-height: 1.55;
+}
+
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  height: 44px;
+  border-radius: 100px;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(207, 143, 125, 0.35);
+}
+
+.btn-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  height: 42px;
+  border-radius: 100px;
+  border: 1px solid var(--c-brick);
+  background: transparent;
+  color: var(--c-beige);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.btn-outline-pill:hover {
+  background: rgba(207, 143, 125, 0.14);
+}

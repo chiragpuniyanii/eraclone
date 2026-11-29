@@ -1,0 +1,139 @@
+/* ===== AMENITIES / A TOUCH OF SOPHISTICATION (1:1 era.estate Section 6) ===== */
+
+.amenities-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--c-blue);
+  padding: 120px 0 0;
+  overflow: hidden;
+}
+
+.amenities__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+.amenities__mega-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 10.6vw, 10.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  background: var(--c-text-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  margin-bottom: 56px;
+}
+
+.amenities__row {
+  display: block;
+}
+
+.amenities__row--top {
+  padding-left: 14%;
+}
+
+/* ---- Light Ribbon Stage ---- */
+.amenities__stage {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+
+.amenities__lead-left {
+  position: relative;
+  z-index: 2;
+  max-width: 310px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--c-beige);
+}
+
+.amenities__light-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ---- Circular CTA + Garden Story ---- */
+.amenities__garden-intro {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 50px;
+  align-items: start;
+  padding-bottom: 90px;
+}
+
+.amenities__cta-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.amenities__circle-cta {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: var(--c-brick-gradient);
+  color: var(--c-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 35px rgba(207, 143, 125, 0.35);
+  transition: transform 0.4s var(--ease-luxury);
+}
+
+.amenities__circle-cta:hover {
+  transform: scale(1.06);
+}
+
+.amenities__garden-copy {
+  font-family: var(--font-display-alt);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2.5vw, 2.3rem);
+  line-height: 1.32;
+  color: var(--c-beige);
+  text-transform: uppercase;
+}
+
+/* ---- Full-bleed Courtyard Garden ---- */
+.amenities__labyrinth-wrap {
+  position: relative;
+  width: 100%;
+  height: min(85vh, 780px);
+  overflow: hidden;
+}
+
+.amenities__labyrinth-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amenities__labyrinth-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--c-blue) 0%, transparent 18%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .amenities__container { padding: 0 20px; }
+  .amenities__row--top { padding-left: 0; }
+  .amenities__garden-intro { grid-template-columns: 1fr; gap: 36px; }
+  .amenities__labyrinth-wrap { height: 420px; }
+}
