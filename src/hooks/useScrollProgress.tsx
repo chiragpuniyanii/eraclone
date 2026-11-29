@@ -76,16 +76,6 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
     triggers.push(
       ScrollTrigger.create({
-        trigger: '#cinematic-rotation-section',
-        start: 'top 25%',
-        end: 'bottom bottom',
-        scrub: true,
-        onUpdate: (self) => setRotationProgress(self.progress)
-      })
-    );
-
-    triggers.push(
-      ScrollTrigger.create({
         trigger: '#location',
         start: 'top bottom',
         end: 'bottom bottom',

@@ -30,15 +30,17 @@ export const Architecture: React.FC = () => {
     const el = portalTriggerRef.current;
     if (!el) return;
 
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 55%',
-      end: 'bottom bottom',
-      scrub: true,
-      onUpdate: (self) => setArchProgress(self.progress),
-    });
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 55%',
+        end: 'bottom bottom',
+        scrub: true,
+        onUpdate: (self) => setArchProgress(self.progress),
+      });
+    }, el);
 
-    return () => trigger.kill();
+    return () => ctx.revert();
   }, []);
 
   // Building gently glides upward as you scroll
@@ -84,7 +86,7 @@ export const Architecture: React.FC = () => {
             />
           </div>
 
-          {/* Rising Cream (#f8f0e8) Dome Circle Frame */}
+          {/* Rising Cream (#f8f0e8) Dome Circle Frame with GSAP Scroll-Rotating Ornamental Ring */}
           {circleReveal > 0.005 && (
             <div
               className="arch-circle-outer"
@@ -92,8 +94,21 @@ export const Architecture: React.FC = () => {
                 width: `${outerDiameterVmax}vmax`,
                 height: `${outerDiameterVmax}vmax`,
                 top: `${outerTopVh}vh`,
+                transform: `translateX(-50%) rotate(${circleReveal * 180}deg)`,
               }}
-            />
+            >
+              <svg className="arch-circle-compass" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="48.5"
+                  stroke="#cf8f7d"
+                  strokeWidth="0.35"
+                  strokeDasharray="1.8 1.4"
+                  opacity="0.7"
+                />
+              </svg>
+            </div>
           )}
 
           {/* Concentric Inner Circular Portal revealing the 3-story Entrance Archway */}

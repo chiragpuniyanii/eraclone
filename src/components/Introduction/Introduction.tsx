@@ -1,10 +1,15 @@
 import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Introduction.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const Introduction: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const visualRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const scrollOffsetRef = useRef(0);
+  const scrollAngleRef = useRef(0);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -19,20 +24,50 @@ export const Introduction: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Track scroll position smoothly to drive ring rotation/tilt with scroll
+  // GSAP ScrollTrigger driving BOTH tower 3D turn/parallax AND circular orbital light rotation on scroll
   useEffect(() => {
-    const onScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-      scrollOffsetRef.current = progress * Math.PI * 2.2;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    const section = sectionRef.current;
+    const visual = visualRef.current;
+    if (!section || !visual) return;
+
+    const scrollObj = { progress: 0 };
+    const ctx = gsap.context(() => {
+      gsap.to(scrollObj, {
+        progress: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.4,
+          onUpdate: (self) => {
+            scrollAngleRef.current = self.progress * Math.PI * 4;
+          },
+        },
+      });
+
+      gsap.fromTo(
+        visual,
+        { rotateY: -14, y: 60, scale: 0.96 },
+        {
+          rotateY: 14,
+          y: -50,
+          scale: 1.04,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        }
+      );
+    }, section);
+
+    return () => ctx.revert();
   }, []);
 
-  // Volumetric golden orbital light trails revolving cleanly around the tower crown
+  // Volumetric golden orbital light trails revolving synchronously with GSAP ScrollTrigger
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -40,7 +75,7 @@ export const Introduction: React.FC = () => {
     if (!ctx) return;
 
     let animId = 0;
-    let time = 0;
+    let ambientTime = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -57,6 +92,7 @@ export const Introduction: React.FC = () => {
       ry: number,
       tilt: number,
       phaseOffset: number,
+      direction: number,
       dpr: number,
       alpha: number
     ) => {
@@ -64,11 +100,10 @@ export const Introduction: React.FC = () => {
       ctx.translate(cx, cy);
       ctx.rotate(tilt);
 
-      const angle = time + scrollOffsetRef.current + phaseOffset;
+      const angle = (ambientTime + scrollAngleRef.current) * direction + phaseOffset;
       const arcSpan = Math.PI * 1.45;
       const segments = 120;
 
-      // Soft outer volumetric glow pass
       ctx.lineCap = 'butt';
       for (let i = 0; i < segments; i++) {
         const p = i / segments;
@@ -80,12 +115,11 @@ export const Introduction: React.FC = () => {
         ctx.beginPath();
         ctx.moveTo(Math.cos(t1) * rx, Math.sin(t1) * ry);
         ctx.lineTo(Math.cos(t2) * rx, Math.sin(t2) * ry);
-        ctx.strokeStyle = `rgba(250, 210, 148, ${alpha * tailFade * frontDepth * 0.35})`;
+        ctx.strokeStyle = `rgba(250, 210, 148, ${alpha * tailFade * frontDepth * 0.42})`;
         ctx.lineWidth = (2 + tailFade * 9) * dpr;
         ctx.stroke();
       }
 
-      // Crisp luminous core filament
       for (let i = 0; i < segments; i++) {
         const p = i / segments;
         const t1 = angle + p * arcSpan;
@@ -96,8 +130,8 @@ export const Introduction: React.FC = () => {
         ctx.beginPath();
         ctx.moveTo(Math.cos(t1) * rx, Math.sin(t1) * ry);
         ctx.lineTo(Math.cos(t2) * rx, Math.sin(t2) * ry);
-        ctx.strokeStyle = `rgba(255, 232, 188, ${alpha * tailFade * frontDepth * 0.72})`;
-        ctx.lineWidth = (0.6 + tailFade * 2.0) * dpr;
+        ctx.strokeStyle = `rgba(255, 232, 188, ${alpha * tailFade * frontDepth * 0.85})`;
+        ctx.lineWidth = (0.7 + tailFade * 2.2) * dpr;
         ctx.stroke();
       }
 
@@ -105,17 +139,16 @@ export const Introduction: React.FC = () => {
     };
 
     const render = () => {
-      time += 0.014;
+      ambientTime += 0.008;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Center orbits tightly on the tower's crown silhouette axis
       const towerCenterX = w * 0.505;
-      drawOrbitalRing(towerCenterX, h * 0.32, w * 0.20, h * 0.062, -0.05, 0.2, dpr, 0.78);
-      drawOrbitalRing(towerCenterX, h * 0.45, w * 0.23, h * 0.072, 0.04, 2.1, dpr, 0.85);
-      drawOrbitalRing(towerCenterX, h * 0.57, w * 0.25, h * 0.08, -0.03, 4.0, dpr, 0.65);
+      drawOrbitalRing(towerCenterX, h * 0.32, w * 0.21, h * 0.065, -0.05, 0.2, 1, dpr, 0.85);
+      drawOrbitalRing(towerCenterX, h * 0.45, w * 0.24, h * 0.075, 0.04, 2.1, -1, dpr, 0.92);
+      drawOrbitalRing(towerCenterX, h * 0.57, w * 0.26, h * 0.082, -0.03, 4.0, 1, dpr, 0.72);
 
       animId = requestAnimationFrame(render);
     };
@@ -129,9 +162,8 @@ export const Introduction: React.FC = () => {
 
   return (
     <section className="intro-section" id="art-deco" ref={sectionRef}>
-      {/* Upper Showcase: Giant headline overlapping photorealistic tower + orbiting golden light rings */}
       <div className="intro__stage">
-        <div className="intro__visual">
+        <div className="intro__visual" ref={visualRef}>
           <img
             src="/assets/renders/era_art_deco_tower.jpg"
             alt="ERA — The new Art Deco era tower"
@@ -149,7 +181,6 @@ export const Introduction: React.FC = () => {
         </h2>
       </div>
 
-      {/* Lower Manifesto */}
       <div className="intro__manifesto">
         <svg className="intro__manifesto-svg" viewBox="0 0 801 900" fill="none" aria-hidden="true">
           <line x1="400.5" y1="0" x2="400.5" y2="900" stroke="rgba(207,143,125,0.22)" strokeWidth="1" />

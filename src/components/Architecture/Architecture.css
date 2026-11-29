@@ -87,7 +87,15 @@
   background-color: var(--c-beige);
   border-radius: 50%;
   pointer-events: none;
-  will-change: width, height, top;
+  will-change: width, height, top, transform;
+}
+
+.arch-circle-compass {
+  position: absolute;
+  inset: 1.5%;
+  width: 97%;
+  height: 97%;
+  pointer-events: none;
 }
 
 .arch-circle-inner {
