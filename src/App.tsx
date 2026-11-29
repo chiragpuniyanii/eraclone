@@ -7,7 +7,6 @@ import { Header } from './components/Header/Header';
 import { Hero } from './components/Hero/Hero';
 import { Introduction } from './components/Introduction/Introduction';
 import { Architecture } from './components/Architecture/Architecture';
-import { BuildingRotationSection } from './components/Architecture/BuildingRotationSection';
 import { Lifestyle } from './components/Lifestyle/Lifestyle';
 import { Location } from './components/Location/Location';
 import { Map3DModal } from './components/Location/Map3DModal';
@@ -77,9 +76,7 @@ export const AppContent: React.FC = () => {
 
         <Introduction />
 
-        <Architecture />
-
-        <BuildingRotationSection />
+        <Architecture onOpenArchitecture3D={() => handleOpenMap3D('tour')} />
 
         <Lifestyle onOpenMap3D={() => handleOpenMap3D('map')} />
 

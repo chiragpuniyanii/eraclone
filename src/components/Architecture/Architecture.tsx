@@ -6,7 +6,7 @@ import './Architecture.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const Architecture: React.FC = () => {
+export const Architecture: React.FC<{ onOpenArchitecture3D?: () => void }> = ({ onOpenArchitecture3D }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const portalTriggerRef = useRef<HTMLDivElement>(null);
   const [archProgress, setArchProgress] = useState(0);
@@ -178,9 +178,16 @@ export const Architecture: React.FC = () => {
               </div>
             </div>
 
-            <a href="#cinematic-rotation-section" className="arch__circle-cta">
+            <button
+              type="button"
+              className="arch__circle-cta"
+              onClick={() => {
+                if (onOpenArchitecture3D) onOpenArchitecture3D();
+                else document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
               ARCHITECTURE
-            </a>
+            </button>
 
             <div className="arch__upward-col">
               <img
